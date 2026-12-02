@@ -148,8 +148,8 @@
         </message>
         <message>
             <location filename="../q_landslide_dam.py" line="724" />
-            <source>Landslide point</source>
-            <translation>Punto della frana</translation>
+            <source>Point on landslide axis</source>
+            <translation>Punto sull'asse della frana</translation>
         </message>
         <message>
             <location filename="../q_landslide_dam.py" line="688" />
@@ -218,13 +218,13 @@
         </message>
         <message>
             <location filename="../q_landslide_dam.py" line="735" />
-            <source>Landslide point X</source>
-            <translation>Punto della frana X</translation>
+            <source>Point on landslide axis X</source>
+            <translation>Punto sull'asse della frana X</translation>
         </message>
         <message>
             <location filename="../q_landslide_dam.py" line="736" />
-            <source>Landslide point Y</source>
-            <translation>Punto della frana Y</translation>
+            <source>Point on landslide axis Y</source>
+            <translation>Punto sull'asse della frana Y</translation>
         </message>
         <message>
             <location filename="../q_landslide_dam.py" line="737" />
@@ -516,8 +516,8 @@
         </message>
         <message>
             <location filename="../q_landslide_dam_dialog_base.ui" line="93" />
-            <source>Landslide point</source>
-            <translation>Punto della frana</translation>
+            <source>Point on landslide axis (in channel)</source>
+            <translation>Punto sull'asse della frana (in alveo)</translation>
         </message>
         <message>
             <location filename="../q_landslide_dam_dialog_base.ui" line="102" />
@@ -611,8 +611,8 @@
         </message>
         <message>
             <location filename="../q_landslide_dam_dialog_base.ui" line="284" />
-            <source>Load the detailed results table, the landslide point and the lake upstream/downstream control points as temporary layers in the Layers panel</source>
-            <translation>Carica nel pannello Layer, come layer temporanei, la tabella dei risultati dettagliati, il punto della frana e i punti di controllo di monte e di valle del lago</translation>
+            <source>Load the detailed results table, the point on the landslide axis and the lake upstream/downstream control points as temporary layers in the Layers panel</source>
+            <translation>Carica nel pannello Layer, come layer temporanei, la tabella dei risultati dettagliati, il punto sull'asse della frana e i punti di controllo di monte e di valle del lago</translation>
         </message>
         <message>
             <location filename="../q_landslide_dam_dialog_base.ui" line="287" />
@@ -678,7 +678,7 @@ Segnalazione bug: &lt;a href="https://github.com/pierluigiderosa/Q-LandslideDam/
 &lt;h2 style="color:#2c5f8a;"&gt;Instructions&lt;/h2&gt;
 &lt;ol&gt;
 &lt;li&gt;&lt;b&gt;DEM raster&lt;/b&gt;: select the DEM. It must use a projected CRS in meters (e.g. UTM); geographic coordinates and Pseudo-Mercator (EPSG:3857) are not allowed.&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Landslide point&lt;/b&gt;: press &lt;i&gt;Capture Coordinates&lt;/i&gt; and click on the map where the landslide reaches the river channel, or type the X and Y coordinates manually.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Point on landslide axis (in channel)&lt;/b&gt;: press &lt;i&gt;Capture Coordinates&lt;/i&gt; and click on the map on the landslide axis, in the river channel (where the landslide reaches the channel), or type the X and Y coordinates manually. It is the centre and highest point of the wedge crest, which extends along the &lt;i&gt;Landslide direction&lt;/i&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;b&gt;Landslide parameters&lt;/b&gt;:
 &lt;ul&gt;
 &lt;li&gt;&lt;i&gt;Landslide direction&lt;/i&gt;: direction of landslide movement, in degrees from North, clockwise (0–359°); the dam crest axis lies along it; see &lt;i&gt;Landslide direction&lt;/i&gt; below;&lt;/li&gt;
@@ -687,7 +687,7 @@ Segnalazione bug: &lt;a href="https://github.com/pierluigiderosa/Q-LandslideDam/
 &lt;li&gt;&lt;i&gt;Volume&lt;/i&gt;: volume of the landslide deposit (m³).&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
 &lt;li&gt;&lt;b&gt;Settings&lt;/b&gt;: advanced parameters of the iterative algorithm (vertical step, maximum iterations, maximum radius).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Output&lt;/b&gt;: check &lt;i&gt;Save raster permanently&lt;/i&gt; to choose where to save the modified DEM; otherwise it is saved to a temporary folder. &lt;i&gt;Load detailed results table and lake control points&lt;/i&gt; (checked by default) adds the run results table, the landslide point and the lake upstream/downstream control points to the Layers panel as temporary layers; uncheck it to skip them.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Output&lt;/b&gt;: check &lt;i&gt;Save raster permanently&lt;/i&gt; to choose where to save the modified DEM; otherwise it is saved to a temporary folder. &lt;i&gt;Load detailed results table and lake control points&lt;/i&gt; (checked by default) adds the run results table, the point on the landslide axis and the lake upstream/downstream control points to the Layers panel as temporary layers; uncheck it to skip them.&lt;/li&gt;
 &lt;li&gt;Press &lt;b&gt;OK&lt;/b&gt; to run the calculation.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;h3&gt;Dam geometry&lt;/h3&gt;
@@ -736,7 +736,7 @@ Segnalazione bug: &lt;a href="https://github.com/pierluigiderosa/Q-LandslideDam/
 &lt;li&gt;modified DEM including the dam, with hillshade;&lt;/li&gt;
 &lt;li&gt;wedge thickness raster: the dam body alone, with the deposit thickness in metres (NoData outside the dam);&lt;/li&gt;
 &lt;li&gt;upstream dammed lake (computed with GRASS &lt;i&gt;r.lake&lt;/i&gt;) with water level, volume, area and maximum depth;&lt;/li&gt;
-&lt;li&gt;landslide point layer (the point clicked on the map or entered as coordinates), with the wedge parameters and results;&lt;/li&gt;
+&lt;li&gt;point on landslide axis layer (the point clicked on the map or entered as coordinates), with the wedge parameters and results;&lt;/li&gt;
 &lt;li&gt;lake control points layer;&lt;/li&gt;
 &lt;li&gt;results table with all the details of the run (see below).&lt;/li&gt;
 &lt;/ul&gt;
@@ -780,7 +780,7 @@ Segnalazione bug: &lt;a href="https://github.com/pierluigiderosa/Q-LandslideDam/
 &lt;h2 style="color:#2c5f8a;"&gt;Istruzioni&lt;/h2&gt;
 &lt;ol&gt;
 &lt;li&gt;&lt;b&gt;DEM raster&lt;/b&gt;: seleziona il DEM. Deve essere in un sistema di riferimento proiettato in metri (es. UTM); non sono ammesse coordinate geografiche né Pseudo-Mercator (EPSG:3857).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Punto della frana&lt;/b&gt;: premi &lt;i&gt;Acquisisci coordinate&lt;/i&gt; e clicca sulla mappa nel punto in cui la frana raggiunge l'alveo, oppure inserisci manualmente le coordinate X e Y.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Punto sull'asse della frana (in alveo)&lt;/b&gt;: premi &lt;i&gt;Acquisisci coordinate&lt;/i&gt; e clicca sulla mappa sull'asse della frana, nell'alveo (dove la frana raggiunge l'alveo), oppure inserisci manualmente le coordinate X e Y. È il centro e il punto più alto della cresta del cuneo, che si sviluppa lungo la &lt;i&gt;Direzione della frana&lt;/i&gt;.&lt;/li&gt;
 &lt;li&gt;&lt;b&gt;Parametri della frana&lt;/b&gt;:
 &lt;ul&gt;
 &lt;li&gt;&lt;i&gt;Direzione della frana&lt;/i&gt;: direzione di movimento della frana, in gradi da Nord in senso orario (0–359°); l'asse del coronamento della diga giace lungo di essa; vedi &lt;i&gt;Direzione della frana&lt;/i&gt; più sotto;&lt;/li&gt;
@@ -789,7 +789,7 @@ Segnalazione bug: &lt;a href="https://github.com/pierluigiderosa/Q-LandslideDam/
 &lt;li&gt;&lt;i&gt;Volume&lt;/i&gt;: volume del deposito di frana (m³).&lt;/li&gt;
 &lt;/ul&gt;&lt;/li&gt;
 &lt;li&gt;&lt;b&gt;Impostazioni&lt;/b&gt;: parametri avanzati dell'algoritmo iterativo (passo verticale, iterazioni massime, raggio massimo).&lt;/li&gt;
-&lt;li&gt;&lt;b&gt;Output&lt;/b&gt;: seleziona &lt;i&gt;Salva il raster in modo permanente&lt;/i&gt; per scegliere dove salvare il DEM modificato; altrimenti viene salvato in una cartella temporanea. &lt;i&gt;Carica la tabella dei risultati dettagliati e i punti di controllo del lago&lt;/i&gt; (attivo di default) aggiunge al pannello Layer, come layer temporanei, la tabella dei risultati dell'esecuzione, il punto della frana e i punti di controllo di monte e di valle del lago; disattivalo per non caricarli.&lt;/li&gt;
+&lt;li&gt;&lt;b&gt;Output&lt;/b&gt;: seleziona &lt;i&gt;Salva il raster in modo permanente&lt;/i&gt; per scegliere dove salvare il DEM modificato; altrimenti viene salvato in una cartella temporanea. &lt;i&gt;Carica la tabella dei risultati dettagliati e i punti di controllo del lago&lt;/i&gt; (attivo di default) aggiunge al pannello Layer, come layer temporanei, la tabella dei risultati dell'esecuzione, il punto sull'asse della frana e i punti di controllo di monte e di valle del lago; disattivalo per non caricarli.&lt;/li&gt;
 &lt;li&gt;Premi &lt;b&gt;OK&lt;/b&gt; per avviare il calcolo.&lt;/li&gt;
 &lt;/ol&gt;
 &lt;h3&gt;Geometria della diga&lt;/h3&gt;
@@ -838,7 +838,7 @@ pendenza   /    \  pendenza
 &lt;li&gt;DEM modificato comprensivo della diga, con rilievo ombreggiato;&lt;/li&gt;
 &lt;li&gt;raster dello spessore del cuneo: il solo corpo della diga, con lo spessore del deposito in metri (NoData fuori dalla diga);&lt;/li&gt;
 &lt;li&gt;lago di sbarramento a monte (calcolato con GRASS &lt;i&gt;r.lake&lt;/i&gt;) con livello dell'acqua, volume, area e profondità massima;&lt;/li&gt;
-&lt;li&gt;layer del punto della frana (il punto cliccato sulla mappa o inserito nelle coordinate), con i parametri e i risultati del cuneo;&lt;/li&gt;
+&lt;li&gt;layer del punto sull'asse della frana (il punto cliccato sulla mappa o inserito nelle coordinate), con i parametri e i risultati del cuneo;&lt;/li&gt;
 &lt;li&gt;layer dei punti di controllo del lago;&lt;/li&gt;
 &lt;li&gt;tabella dei risultati con tutti i dettagli dell'esecuzione (vedi sotto).&lt;/li&gt;
 &lt;/ul&gt;

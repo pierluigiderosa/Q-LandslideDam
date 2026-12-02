@@ -10,7 +10,7 @@ Given a DEM, a point where the landslide reaches the river channel and a few geo
 - Modified DEM including the dam, displayed with hillshade
 - Wedge thickness raster (the dam body alone), with a pseudocolor style from 0 to the maximum thickness
 - Automatic upstream dammed lake: spillway level, volume, area and maximum depth, computed with GRASS `r.lake` (with an internal NumPy fallback when GRASS is not available)
-- Optional detail layers: landslide point, lake control points (upstream seed, downstream point, overflow point) and a per-run results table
+- Optional detail layers: point on landslide axis, lake control points (upstream seed, downstream point, overflow point) and a per-run results table
 - Interface in English and Italian
 
 ## Requirements
@@ -28,7 +28,7 @@ Given a DEM, a point where the landslide reaches the river channel and a few geo
 ## Usage
 
 1. **DEM raster**: select the DEM.
-2. **Landslide point**: press *Capture Coordinates* and click on the map where the landslide reaches the river channel, or type the X and Y coordinates.
+2. **Point on landslide axis (in channel)**: press *Capture Coordinates* and click on the map on the landslide axis, in the river channel (where the landslide reaches the channel), or type the X and Y coordinates. It is the centre and highest point of the wedge crest, which extends along the *Landslide direction*.
 3. **Landslide parameters**:
    - *Landslide direction*: direction of landslide movement, in degrees clockwise from North (0–359°). The dam crest axis lies along it;
    - *Face slope (upstream/downstream)*: slope of the upstream and downstream faces (typically 25–40°);
@@ -77,7 +77,7 @@ If the lake reaches the DEM edge it may be truncated: in that case use a larger 
 | Dam DEM | Modified DEM including the dam, with hillshade |
 | Wedge thickness | Deposit thickness in metres (NoData outside the dam) |
 | Lake | Water depth raster of the dammed lake |
-| Landslide point *(detail)* | The selected point with the wedge parameters and results |
+| Point on landslide axis *(detail)* | The selected point with the wedge parameters and results |
 | Lake - control points *(detail)* | Upstream seed, downstream point and overflow point |
 | Q-LandslideDam results *(detail)* | Table with all inputs, settings and results of the run |
 

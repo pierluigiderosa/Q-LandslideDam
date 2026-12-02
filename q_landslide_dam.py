@@ -677,7 +677,7 @@ class QLandslideDam:
             results_table = None
             if detail_layers:
                 results_table = self._add_results_table(run_params, dam_results, lake, lake_error)
-                # Aggiunto per ultimo, così il punto della frana resta visibile sopra gli altri layer
+                # Aggiunto per ultimo, così il punto sull'asse della frana resta visibile sopra gli altri layer
                 self._add_landslide_point_layer(center_point, dem_layer, loaded_layer, run_params, dam_results)
 
             if lake is not None:
@@ -761,14 +761,14 @@ class QLandslideDam:
 
     def _add_landslide_point_layer(self, center_point, dem_layer, modified_dem_layer, run_params, dam_results):
         """
-        Aggiunge alla TOC un layer temporaneo con il punto della frana (punto cliccato
+        Aggiunge alla TOC un layer temporaneo con il punto sull'asse della frana (punto cliccato
         sulla mappa o inserito nelle coordinate), con i parametri e i risultati del cuneo.
         """
         def sample(layer, point):
             value, ok = layer.dataProvider().sample(point, 1)
             return float(value) if ok else None
 
-        layer = QgsVectorLayer("Point", self.tr("Landslide point"), "memory")
+        layer = QgsVectorLayer("Point", self.tr("Point on landslide axis"), "memory")
         layer.setCrs(dem_layer.crs())
         provider = layer.dataProvider()
         provider.addAttributes([
@@ -821,8 +821,8 @@ class QLandslideDam:
         add(self.tr("Run"), self.tr("Output dam DEM file"), text=run_params['output_file'])
 
         # Input
-        add(self.tr("Input"), self.tr("Landslide point X"), run_params['x'], "m")
-        add(self.tr("Input"), self.tr("Landslide point Y"), run_params['y'], "m")
+        add(self.tr("Input"), self.tr("Point on landslide axis X"), run_params['x'], "m")
+        add(self.tr("Input"), self.tr("Point on landslide axis Y"), run_params['y'], "m")
         add(self.tr("Input"), self.tr("Landslide direction"), run_params['direction'], "°")
         add(self.tr("Input"), self.tr("Face slope (upstream/downstream)"), run_params['side_dip'], "°")
         add(self.tr("Input"), self.tr("Crest slope (along axis)"), run_params['crest_slope'], "°")
