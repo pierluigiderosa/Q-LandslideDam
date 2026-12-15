@@ -57,7 +57,6 @@ from . import lake_utils
 import os.path
 import numpy as np
 import processing
-from osgeo import gdal, osr
 
 # Codici con cui compare il Pseudo-Mercator (Web Mercator), non ammesso per i calcoli
 PSEUDO_MERCATOR_AUTHIDS = {'EPSG:3857', 'EPSG:900913', 'EPSG:3785', 'ESRI:102100', 'ESRI:102113'}
@@ -222,7 +221,7 @@ class QLandslideDam:
             max_iterations=self.max_iterations,
             max_radius_m=self.max_radius_m
         )
-        if dlg_settings.exec_():
+        if dlg_settings.exec():
             # Assegnazione dei valori aggiornati
             self.step_h, self.max_iterations, self.max_radius_m = dlg_settings.get_values()
 
@@ -231,7 +230,7 @@ class QLandslideDam:
                 "Q-LandslideDam",
                 self.tr("Settings updated: Δh = {step} m | Max Iter = {iters} | Radius = {radius} m").format(
                     step=self.step_h, iters=self.max_iterations, radius=self.max_radius_m),
-                Qgis.Info
+                Qgis.MessageLevel.Info
             )
 
         # --- FORZATURA DEL FOCUS SULLA FINESTRA PRINCIPALE ---
@@ -371,7 +370,7 @@ class QLandslideDam:
             self.iface.messageBar().pushMessage(
                 self.tr("Error"),
                 self.tr("Unable to load the generated raster."),
-                Qgis.Critical
+                Qgis.MessageLevel.Critical
             )
             return None
 
@@ -389,7 +388,7 @@ class QLandslideDam:
                  for i, color in enumerate(colors)]
 
         ramp_shader = QgsColorRampShader(min_value, max_value)
-        ramp_shader.setColorRampType(QgsColorRampShader.Interpolated)
+        ramp_shader.setColorRampType(QgsColorRampShader.Type.Interpolated)
         ramp_shader.setColorRampItemList(items)
         ramp_shader.setClip(True)
 
@@ -478,7 +477,7 @@ class QLandslideDam:
             self.dlg.spin_y.setRange(-999999999.0, 999999999.0)
 
             # Filtro ComboBox solo per layer Raster
-            self.dlg.DEM_raster_ComboBox.setFilters(QgsMapLayerProxyModel.RasterLayer)
+            self.dlg.DEM_raster_ComboBox.setFilters(QgsMapLayerProxyModel.Filter.RasterLayer)
 
             # Collegamento pulsante per catturare le coordinate dalla mappa
             self.dlg.btn_select_point.clicked.connect(self.activate_point_tool)
@@ -506,14 +505,14 @@ class QLandslideDam:
             self.iface.messageBar().pushMessage(
                 self.tr("Warning"),
                 self.tr("Please select a valid DEM."),
-                Qgis.Warning
+                Qgis.MessageLevel.Warning
             )
             return
 
         # Il DEM deve essere in un sistema proiettato metrico: con coordinate geografiche
         # (lat/lon) o unità diverse dal metro distanze, pendenze e volumi sarebbero errati
         crs = dem_layer.crs()
-        if not crs.isValid() or crs.isGeographic() or crs.mapUnits() != QgsUnitTypes.DistanceMeters:
+        if not crs.isValid() or crs.isGeographic() or crs.mapUnits() != QgsUnitTypes.DistanceUnit.DistanceMeters:
             crs_name = crs.authid() or crs.description() or self.tr("undefined")
             self.iface.messageBar().pushMessage(
                 self.tr("Warning"),
@@ -521,7 +520,7 @@ class QLandslideDam:
                         "The plugin only works with rasters in a projected metric CRS (e.g. UTM): "
                         "reproject the DEM (Raster > Projections > Warp (Reproject)) and try again."
                         ).format(dem=dem_layer.name(), crs=crs_name),
-                Qgis.Warning
+                Qgis.MessageLevel.Warning
             )
             return
 
@@ -537,7 +536,7 @@ class QLandslideDam:
                         "(at Italian latitudes volumes come out about twice as large). "
                         "Reproject the DEM to a local projected metric CRS (e.g. UTM) and try again."
                         ).format(dem=dem_layer.name(), crs=crs.authid() or crs.description()),
-                Qgis.Warning
+                Qgis.MessageLevel.Warning
             )
             return
 
@@ -555,7 +554,7 @@ class QLandslideDam:
             self.iface.messageBar().pushMessage(
                 self.tr("Warning"),
                 self.tr("Enter the X and Y coordinates or pick a point on the map."),
-                Qgis.Warning
+                Qgis.MessageLevel.Warning
             )
             return
 
@@ -578,7 +577,7 @@ class QLandslideDam:
             self.iface.messageBar().pushMessage(
                 self.tr("Calculation error"),
                 self.tr("Error while computing the wedge: {error}").format(error=str(e)),
-                Qgis.Critical
+                Qgis.MessageLevel.Critical
             )
             return
 
@@ -620,7 +619,7 @@ class QLandslideDam:
                 "Q-LandslideDam",
                 self.tr("Iterations: {iters} | Target volume: {target} m³ | Computed volume: {computed} m³").format(
                     iters=num_iter, target=volume, computed=f"{vol_calc:.1f}"),
-                Qgis.Info
+                Qgis.MessageLevel.Info
             )
 
             # Raster del solo cuneo: spessore del deposito (DEM modificato - DEM originale),
@@ -655,7 +654,7 @@ class QLandslideDam:
                 self.iface.messageBar().pushMessage(
                     self.tr("Lake error"),
                     self.tr("Dammed lake calculation failed: {error}").format(error=str(e)),
-                    Qgis.Warning
+                    Qgis.MessageLevel.Warning
                 )
                 lake = None
                 lake_error = str(e)
@@ -691,7 +690,7 @@ class QLandslideDam:
                             exit=lake['exit_description'])
                         + (" " + self.tr("Check the '{layer}' layer.").format(
                             layer=self.tr("Lake - control points")) if detail_layers else ""),
-                        Qgis.Warning
+                        Qgis.MessageLevel.Warning
                     )
                 else:
                     lake_msg = self.tr("Lake: level {level} m | volume {volume} m³ | area {area} ha | "
@@ -704,17 +703,17 @@ class QLandslideDam:
                             "Q-LandslideDam",
                             lake_msg + " | " + self.tr("WARNING: the lake reaches the DEM edge and may be "
                                                        "truncated, use a larger DEM."),
-                            Qgis.Warning
+                            Qgis.MessageLevel.Warning
                         )
                     else:
-                        self.iface.messageBar().pushMessage("Q-LandslideDam", lake_msg, Qgis.Info)
+                        self.iface.messageBar().pushMessage("Q-LandslideDam", lake_msg, Qgis.MessageLevel.Info)
 
             if results_table is not None:
                 self.iface.messageBar().pushMessage(
                     "Q-LandslideDam",
                     self.tr("All run details are in the table '{table}' (open its attribute table).").format(
                         table=results_table.name()),
-                    Qgis.Info
+                    Qgis.MessageLevel.Info
                 )
 
         # Chiude la finestra al termine dell'operazione
@@ -975,7 +974,7 @@ class QLandslideDam:
                    f"seed {seed_x:.2f}, {seed_y:.2f} (z {float(dem_array[seed_rc]):.2f} m) | "
                    f"downstream {outlet_x:.2f}, {outlet_y:.2f} (z {float(dem_array[outlet_rc]):.2f} m) | "
                    f"outlet: {exit_description} | internal NoData: {spill['internal_nodata_cells']} cells")
-        QgsMessageLog.logMessage(log_msg, "Q-LandslideDam", Qgis.Info)
+        QgsMessageLog.logMessage(log_msg, "Q-LandslideDam", Qgis.MessageLevel.Info)
 
         if status == 'not_effective':
             if add_control_points:
@@ -1011,12 +1010,12 @@ class QLandslideDam:
             except Exception as e:
                 QgsMessageLog.logMessage(self.tr("r.lake failed, falling back to numpy: {error}").format(
                                              error=str(e)),
-                                         "Q-LandslideDam", Qgis.Warning)
+                                         "Q-LandslideDam", Qgis.MessageLevel.Warning)
                 lake_layer = None
         else:
             QgsMessageLog.logMessage(self.tr("r.lake not available (GRASS provider not active), "
                                              "falling back to numpy."),
-                                     "Q-LandslideDam", Qgis.Warning)
+                                     "Q-LandslideDam", Qgis.MessageLevel.Warning)
 
         # Ripiego: raster delle profondità calcolato in numpy
         if lake_layer is None:
@@ -1036,6 +1035,6 @@ class QLandslideDam:
         volume_msg = f"Lake: numpy volume {volume:.1f} m³"
         if result['rlake_volume'] is not None:
             volume_msg += f" | volume r.lake {result['rlake_volume']:.1f} m³"
-        QgsMessageLog.logMessage(volume_msg, "Q-LandslideDam", Qgis.Info)
+        QgsMessageLog.logMessage(volume_msg, "Q-LandslideDam", Qgis.MessageLevel.Info)
 
         return result

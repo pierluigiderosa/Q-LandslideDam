@@ -6,7 +6,7 @@
 name=Q-LandslideDam
 qgisMinimumVersion=3.22
 description=A QGIS plugin for modeling landslide dams and river channel obstructions using wedge geometries.
-version=0.2
+version=0.2.1
 author=Pierluigi De Rosa
 email=pierluigi.derosa@gmail.com
 
@@ -19,7 +19,11 @@ repository=https://github.com/pierluigiderosa/Q-LandslideDam
 # Recommended items:
 
 hasProcessingProvider=no
-changelog=0.2
+changelog=0.2.1
+    - Qt6 / QGIS 4 compatibility: scoped enums, exec() instead of exec_()
+    - Renamed "Landslide point" to "Point on landslide axis (in channel)" in GUI, layers, results table and manuals
+    - Removed duplicate import (flake8 F811)
+    0.2
     - Automatic upstream dammed lake with GRASS r.lake (NumPy fallback)
     - Wedge thickness raster with pseudocolor style
     - Point on landslide axis, lake control points and per-run results table (optional detail layers)
